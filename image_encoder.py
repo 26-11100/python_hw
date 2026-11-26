@@ -136,9 +136,9 @@ class ImageEncoder:
         # Select CLS, apply post_norm, and project with self.projection.
         # [B,50,768] -> [B,768] -> [B,512]. visual.proj is already [in,out].
         # Name the projected array output. The final unit-vector helper is given.
-        tmp=tokens[:,0]
-        tmp2=self.post_norm(tmp)
-        output=tmp2@self.projection
+        rightmost=tokens[:,0]
+        norm_rightmost=self.post_norm(rightmost)
+        output=norm_rightmost@self.projection
         return unit_vector(output)
 
      
