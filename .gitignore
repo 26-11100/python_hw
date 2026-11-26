@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+weights/*.npz
+assets/reference_outputs.npz
+.venv/
+*.exe
